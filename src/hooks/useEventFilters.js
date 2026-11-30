@@ -72,7 +72,9 @@ export function useEventFilters() {
       filters.isPaid !== "" ||
       filters.order !== "asc" ||
       filters.sort !== "startDate" ||
-      filters.format,
+      filters.format ||
+      filters.startDate ||
+      filters.endDate
     );
   }, [filters]);
 
