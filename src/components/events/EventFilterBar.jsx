@@ -19,13 +19,7 @@ import {
   Search,
   X,
 } from "lucide-react";
-import {
-  memo,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { DayPicker } from "react-day-picker";
 
 const CITIES = [
@@ -53,8 +47,8 @@ export const EventFilterBar = memo(() => {
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
   const [calendarTab, setCalendarTab] = useState("dates");
   const [range, setRange] = useState({
-    from: filters.startDate ? parseISO(filters.startDate) : undefined,
-    to: filters.endDate ? parseISO(filters.endDate) : undefined,
+    from: filters.startDate ? parseISO(filters.startDate) : null,
+    to: filters.endDate ? parseISO(filters.endDate) : null,
   });
   const [isMobile, setIsMobile] = useState(false);
   const datePickerRef = useRef(null);
@@ -64,6 +58,13 @@ export const EventFilterBar = memo(() => {
       setSearchVal("");
     }
   }, [filters.search]);
+
+  useEffect(() => {
+    setRange({
+      from: filters.startDate ? parseISO(filters.startDate) : null,
+      to: filters.endDate ? parseISO(filters.endDate) : null,
+    });
+  }, [filters.startDate, filters.endDate]);
 
   const isDebouncing = searchVal.trim() !== filters.search.trim();
 
@@ -527,7 +528,7 @@ export const EventFilterBar = memo(() => {
             type="button"
             onClick={(e) => {
               resetFilters();
-              clearDate(e);
+              // clearDate(e);
               setIsDatePickerOpen(false);
             }}
             className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-xl transition-colors shrink-0 cursor-pointer"
